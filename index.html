@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Psikotest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== SCREEN: DASHBOARD ===== -->
+  <div id="screen-dashboard" class="screen active">
+    <header class="app-header">
+      <div class="header-inner">
+        <span class="app-logo">🧠</span>
+        <h1>Simulasi Psikotest</h1>
+        <p class="app-tagline">Latihan psikotes lengkap — 17 subtes, 35 soal, koreksi mendalam</p>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="recap-section" id="recap-section">
+        <h2>Rekap Skor Keseluruhan</h2>
+        <div id="recap-grid" class="recap-grid"></div>
+        <div id="recap-summary" class="recap-summary" style="display:none"></div>
+      </section>
+
+      <section class="subtes-list-section">
+        <h2>Pilih Subtes</h2>
+        <div class="subtes-grid" id="subtes-grid"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <button id="btn-reset-all" class="btn btn-danger btn-sm">🗑️ Reset Semua Progres</button>
+    </footer>
+  </div>
+
+  <!-- ===== SCREEN: INTRO SUBTES ===== -->
+  <div id="screen-intro" class="screen">
+    <div class="container">
+      <button class="btn btn-ghost btn-back" id="btn-intro-back">← Kembali</button>
+      <div class="intro-card">
+        <div class="intro-icon" id="intro-icon"></div>
+        <h2 id="intro-title"></h2>
+        <p id="intro-desc"></p>
+        <div class="intro-meta">
+          <span>📋 <strong>35 soal</strong></span>
+          <span>⏱️ <strong id="intro-timer-label"></strong></span>
+        </div>
+        <div id="intro-prev-score" class="intro-prev-score"></div>
+        <button class="btn btn-primary btn-lg" id="btn-start-subtes">Mulai Subtes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: TEST ===== -->
+  <div id="screen-test" class="screen">
+    <div class="test-topbar">
+      <button class="btn btn-ghost btn-sm" id="btn-test-exit">✕ Keluar</button>
+      <div class="test-info">
+        <span id="test-title-bar"></span>
+        <span class="test-progress-label" id="test-progress-label"></span>
+      </div>
+      <div class="timer-box" id="timer-box">
+        <span class="timer-icon">⏱️</span>
+        <span id="timer-display">00:00</span>
+      </div>
+    </div>
+
+    <div class="test-progress-bar-wrap">
+      <div class="test-progress-bar" id="test-progress-bar"></div>
+    </div>
+
+    <div class="test-body" id="test-body">
+      <div class="question-card" id="question-card">
+        <div class="question-number" id="question-number"></div>
+        <div class="question-text" id="question-text"></div>
+        <div class="options-list" id="options-list"></div>
+      </div>
+    </div>
+
+    <div class="test-nav">
+      <button class="btn btn-ghost" id="btn-prev-q">← Sebelumnya</button>
+      <div class="question-dots-wrap">
+        <div class="question-dots" id="question-dots"></div>
+      </div>
+      <button class="btn btn-primary" id="btn-next-q">Selanjutnya →</button>
+    </div>
+
+    <div class="test-submit-wrap">
+      <button class="btn btn-success btn-lg" id="btn-submit-test">✔ Selesai & Lihat Hasil</button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: RESULT ===== -->
+  <div id="screen-result" class="screen">
+    <div class="container">
+      <div class="result-header">
+        <div class="result-score-circle" id="result-score-circle">
+          <span class="score-number" id="result-score-number">0</span>
+          <span class="score-label">/ 100</span>
+        </div>
+        <h2 id="result-title"></h2>
+        <p id="result-summary-text"></p>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btn-review">📖 Lihat Koreksi Lengkap</button>
+        <button class="btn btn-secondary" id="btn-retry">🔄 Ulangi Subtes</button>
+        <button class="btn btn-ghost" id="btn-result-home">🏠 Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: REVIEW ===== -->
+  <div id="screen-review" class="screen">
+    <div class="review-topbar">
+      <button class="btn btn-ghost" id="btn-review-back">← Kembali ke Hasil</button>
+      <h2 id="review-title"></h2>
+    </div>
+    <div class="review-body" id="review-body"></div>
+  </div>
+
+  <!-- ===== MODAL CONFIRM ===== -->
+  <div id="modal-overlay" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <p id="modal-message"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modal-confirm">Ya, Lanjutkan</button>
+        <button class="btn btn-ghost" id="modal-cancel">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <!-- Question banks -->
+  <script src="questions/subtes-a.js"></script>
+  <script src="questions/subtes-b.js"></script>
+  <script src="questions/subtes-c.js"></script>
+  <script src="questions/subtes-d.js"></script>
+  <script src="questions/subtes-e.js"></script>
+  <script src="questions/subtes-f.js"></script>
+  <script src="questions/subtes-g.js"></script>
+  <script src="questions/subtes-h.js"></script>
+  <script src="questions/subtes-i.js"></script>
+  <script src="questions/subtes-j.js"></script>
+  <script src="questions/subtes-k.js"></script>
+  <script src="questions/subtes-l.js"></script>
+  <script src="questions/subtes-m.js"></script>
+  <script src="questions/subtes-n.js"></script>
+  <script src="questions/subtes-o.js"></script>
+  <script src="questions/subtes-p.js"></script>
+  <script src="questions/subtes-q.js"></script>
+  <!-- App engine -->
+  <script src="app.js"></script>
+</body>
+</html>
